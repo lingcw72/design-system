@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buttons and links — Eastern Neon Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--en-color-bg-page); color: var(--en-color-text-primary); font-family: var(--en-font-family-body); line-height: var(--en-line-height-body); }
+    main { width: var(--en-layout-shell); margin-inline: auto; padding-block: var(--en-space-20); }
+    h1, h2 { font-weight: var(--en-font-weight-medium); letter-spacing: var(--en-letter-spacing-tight); }
+    h1 { margin-bottom: var(--en-space-16); font-size: var(--en-font-size-800); }
+    h2 { margin-bottom: var(--en-space-6); font-size: var(--en-font-size-600); }
+    section { padding-block: var(--en-space-10); border-top: 1px solid var(--en-color-border-default); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--en-space-3); align-items: center; }
+    .inverse { padding: var(--en-space-8); background: var(--en-color-bg-inverse); color: var(--en-color-text-inverse); }
+    .note { max-width: 44rem; color: var(--en-color-text-secondary); }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Eastern Neon Design System · Component 01</p>
+    <h1>Buttons and links</h1>
+
+    <section>
+      <h2>Hierarchy</h2>
+      <div class="row">
+        <a class="en-button en-button--primary" href="#">Primary action</a>
+        <a class="en-button en-button--secondary" href="#">Secondary action</a>
+        <button class="en-button en-button--quiet" type="button">Quiet action</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sizes</h2>
+      <div class="row">
+        <button class="en-button en-button--primary en-button--small" type="button">Small</button>
+        <button class="en-button en-button--primary" type="button">Default</button>
+        <button class="en-button en-button--primary en-button--large" type="button">Large</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Inverse surface</h2>
+      <div class="row inverse">
+        <a class="en-button en-button--primary" href="tel:+6568416411">Call 6841 6411</a>
+        <a class="en-button en-button--secondary-inverse" href="#">View our projects</a>
+        <a class="en-link en-link--inverse" href="#">View capability</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Unavailable state</h2>
+      <div class="row">
+        <button class="en-button en-button--primary" type="button" disabled>Disabled button</button>
+        <a class="en-button en-button--secondary" href="#" aria-disabled="true">Unavailable link</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Text links</h2>
+      <p class="note">Use a directional link for navigation to another page or detailed section. Use an <a class="en-inline-link" href="#">inline link</a> within body copy.</p>
+      <a class="en-link" href="#">View all projects</a>
+    </section>
+  </main>
+</body>
+</html>

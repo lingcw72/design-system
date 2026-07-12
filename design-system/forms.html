@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms and validation — Eastern Neon Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--en-color-bg-page); color: var(--en-color-text-primary); font-family: var(--en-font-family-body); line-height: var(--en-line-height-body); }
+    main { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; padding-block: var(--en-space-20); }
+    h1 { margin-bottom: var(--en-space-5); font-size: var(--en-font-size-800); font-weight: var(--en-font-weight-medium); letter-spacing: var(--en-letter-spacing-tight); }
+    .intro { margin-bottom: var(--en-space-12); color: var(--en-color-text-secondary); }
+  </style>
+  <script src="../script.js?v=4" defer></script>
+</head>
+<body>
+  <main>
+    <p>Eastern Neon Design System · Component 06</p>
+    <h1>Forms and validation</h1>
+    <p class="intro">This proof-of-concept validates locally and does not transmit or store entered information.</p>
+
+    <form class="en-form" data-en-form novalidate>
+      <div class="en-form-grid">
+        <div class="en-field" data-en-field>
+          <label class="en-label" for="name">Name</label>
+          <input class="en-input" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="en-field__error" id="name-error">Enter your name.</p>
+        </div>
+
+        <div class="en-field" data-en-field>
+          <label class="en-label" for="company">Company <span class="en-label__optional">Optional</span></label>
+          <input class="en-input" id="company" name="company" autocomplete="organization">
+        </div>
+
+        <div class="en-field" data-en-field>
+          <label class="en-label" for="phone">Phone number</label>
+          <input class="en-input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-help phone-error">
+          <p class="en-field__help" id="phone-help">Include the country code for numbers outside Singapore.</p>
+          <p class="en-field__error" id="phone-error">Enter a phone number.</p>
+        </div>
+
+        <div class="en-field" data-en-field>
+          <label class="en-label" for="email">Work email</label>
+          <input class="en-input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="en-field__error" id="email-error">Enter a valid email address.</p>
+        </div>
+
+        <div class="en-field en-field--full" data-en-field>
+          <label class="en-label" for="service">Service needed</label>
+          <select class="en-select" id="service" name="service" required aria-describedby="service-error">
+            <option value="">Select a service</option>
+            <option>New facade signage</option>
+            <option>Engineering and permit support</option>
+            <option>Installation and rope access</option>
+            <option>Maintenance and repair</option>
+          </select>
+          <p class="en-field__error" id="service-error">Select the service you need.</p>
+        </div>
+
+        <div class="en-field en-field--full" data-en-field>
+          <label class="en-label" for="details">Project details <span class="en-label__optional">Optional</span></label>
+          <textarea class="en-textarea" id="details" name="details" placeholder="Tell us about the building, signage or maintenance issue."></textarea>
+        </div>
+      </div>
+
+      <div class="en-check-field" data-en-check-field>
+        <label class="en-check" for="consent"><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error"><span>I agree that Eastern Neon may contact me about this enquiry.</span></label>
+        <p class="en-field__error" id="consent-error">Confirm that Eastern Neon may contact you about this enquiry.</p>
+      </div>
+
+      <div class="en-form__actions">
+        <button class="en-button en-button--primary" type="submit">Send enquiry</button>
+        <a class="en-button en-button--secondary" href="tel:+6568416411">Call instead</a>
+      </div>
+      <p class="en-form-status" role="status" data-form-status>Validation complete. No information was transmitted in this proof of concept.</p>
+    </form>
+  </main>
+</body>
+</html>

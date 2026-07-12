@@ -1,0 +1,112 @@
+/* Eastern Neon design tokens — proof of concept v0.1 */
+:root {
+  /* Primitive colour palette */
+  --en-color-graphite-950: #15191c;
+  --en-color-graphite-900: #20252a;
+  --en-color-graphite-800: #30363b;
+  --en-color-graphite-700: #464d52;
+  --en-color-graphite-600: #5d646a;
+  --en-color-graphite-400: #9ca1a4;
+  --en-color-graphite-200: #d1d3d3;
+  --en-color-graphite-100: #ecece7;
+  --en-color-off-white: #f5f5f2;
+  --en-color-white: #ffffff;
+
+  --en-color-red-700: #b93627;
+  --en-color-red-600: #cf402f;
+  --en-color-red-500: #e14934;
+  --en-color-red-400: #ff6a4d;
+  --en-color-red-100: #fce3dd;
+
+  --en-color-green-600: #277657;
+  --en-color-amber-600: #9a6518;
+  --en-color-blue-600: #316b91;
+
+  /* Semantic colour roles */
+  --en-color-bg-page: var(--en-color-off-white);
+  --en-color-bg-subtle: var(--en-color-graphite-100);
+  --en-color-bg-inverse: var(--en-color-graphite-900);
+  --en-color-bg-strong: var(--en-color-graphite-950);
+  --en-color-bg-brand: var(--en-color-red-500);
+
+  --en-color-text-primary: var(--en-color-graphite-900);
+  --en-color-text-secondary: var(--en-color-graphite-600);
+  --en-color-text-inverse: var(--en-color-off-white);
+  --en-color-text-brand: var(--en-color-red-500);
+  --en-color-text-brand-inverse: var(--en-color-red-400);
+
+  --en-color-action-primary: var(--en-color-red-500);
+  --en-color-action-primary-hover: var(--en-color-red-400);
+  --en-color-action-primary-pressed: var(--en-color-red-700);
+  --en-color-action-focus: var(--en-color-blue-600);
+
+  --en-color-border-default: rgb(32 37 42 / 16%);
+  --en-color-border-strong: rgb(32 37 42 / 45%);
+  --en-color-border-inverse: rgb(245 245 242 / 16%);
+  --en-color-border-inverse-strong: rgb(245 245 242 / 45%);
+
+  --en-color-status-success: var(--en-color-green-600);
+  --en-color-status-warning: var(--en-color-amber-600);
+  --en-color-status-error: var(--en-color-red-600);
+
+  /* Type families */
+  --en-font-family-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --en-font-family-body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --en-font-family-cjk: "Noto Sans TC", "PingFang TC", sans-serif;
+
+  /* Type sizes */
+  --en-font-size-100: 0.625rem;
+  --en-font-size-200: 0.75rem;
+  --en-font-size-300: 0.875rem;
+  --en-font-size-400: 1rem;
+  --en-font-size-500: 1.125rem;
+  --en-font-size-600: 1.375rem;
+  --en-font-size-700: clamp(2.1rem, 4vw, 3.25rem);
+  --en-font-size-800: clamp(2.25rem, 4.5vw, 4.4rem);
+  --en-font-size-900: clamp(3rem, 7.6vw, 7rem);
+
+  --en-font-weight-regular: 400;
+  --en-font-weight-medium: 500;
+  --en-line-height-tight: 1.03;
+  --en-line-height-heading: 1.12;
+  --en-line-height-body: 1.55;
+  --en-letter-spacing-tight: -0.035em;
+  --en-letter-spacing-label: 0.17em;
+
+  /* 4px-based spacing scale */
+  --en-space-0: 0;
+  --en-space-1: 0.25rem;
+  --en-space-2: 0.5rem;
+  --en-space-3: 0.75rem;
+  --en-space-4: 1rem;
+  --en-space-5: 1.25rem;
+  --en-space-6: 1.5rem;
+  --en-space-8: 2rem;
+  --en-space-10: 2.5rem;
+  --en-space-12: 3rem;
+  --en-space-16: 4rem;
+  --en-space-20: 5rem;
+  --en-space-24: 6rem;
+  --en-space-32: 8rem;
+  --en-space-section: clamp(5.5rem, 11vw, 9.5rem);
+
+  /* Shape and borders */
+  --en-radius-none: 0;
+  --en-radius-small: 0.125rem;
+  --en-border-width: 1px;
+
+  /* Layout */
+  --en-layout-max-width: 76.25rem;
+  --en-layout-gutter: 1.5rem;
+  --en-layout-shell: min(var(--en-layout-max-width), calc(100% - (var(--en-layout-gutter) * 2)));
+
+  /* Motion */
+  --en-duration-fast: 120ms;
+  --en-duration-standard: 200ms;
+  --en-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Responsive breakpoints — reference values for CSS media queries */
+  --en-breakpoint-small: 38.75rem;
+  --en-breakpoint-medium: 56.25rem;
+  --en-breakpoint-large: 76.25rem;
+}

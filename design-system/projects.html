@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project cards and filters — Eastern Neon Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--en-color-bg-page); color: var(--en-color-text-primary); font-family: var(--en-font-family-body); line-height: var(--en-line-height-body); }
+    main { width: var(--en-layout-shell); margin-inline: auto; padding-block: var(--en-space-20); }
+    h1, h2, h3 { font-weight: var(--en-font-weight-medium); letter-spacing: var(--en-letter-spacing-tight); }
+    h1 { margin-bottom: var(--en-space-12); font-size: var(--en-font-size-800); }
+    .en-filter-group { margin-bottom: var(--en-space-8); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--en-space-5); }
+    @media (max-width: 38.75rem) { .grid { grid-template-columns: 1fr; } }
+  </style>
+  <script src="../script.js?v=3" defer></script>
+</head>
+<body>
+  <main>
+    <p>Eastern Neon Design System · Component 03</p>
+    <h1>Project cards and filters</h1>
+    <div class="en-filter-group" aria-label="Project categories">
+      <button class="en-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="en-filter" type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
+      <button class="en-filter" type="button" data-filter="commercial" aria-pressed="false">Commercial</button>
+    </div>
+    <div class="grid" data-project-grid>
+      <article class="en-project-card" data-category="commercial">
+        <div class="en-project-card__media">
+          <img src="../assets/images/project-commercial-concept-v1.png" alt="Conceptual office facade with illuminated corporate signage at night">
+          <span class="en-project-card__notice">Concept image</span>
+        </div>
+        <div class="en-project-card__content"><div><h3>Commercial office concept</h3><p>Commercial · Proof of concept</p></div><span class="en-project-card__arrow" aria-hidden="true">↗</span></div>
+      </article>
+      <article class="en-project-card" data-category="hospitality">
+        <div class="en-project-card__media">
+          <img src="../assets/images/project-hospitality-concept-v1.png" alt="Conceptual hotel facade with illuminated signage and arrival canopy at night">
+          <span class="en-project-card__notice">Concept image</span>
+        </div>
+        <div class="en-project-card__content"><div><h3>Hospitality facade concept</h3><p>Hospitality · Proof of concept</p></div><span class="en-project-card__arrow" aria-hidden="true">↗</span></div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

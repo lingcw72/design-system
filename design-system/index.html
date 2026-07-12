@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eastern Neon proof-of-concept design system foundations and component library.">
+  <title>Eastern Neon Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--en-color-bg-page); color: var(--en-color-text-primary); font-family: var(--en-font-family-body); line-height: var(--en-line-height-body); }
+    h1, h2, h3 { font-weight: var(--en-font-weight-medium); line-height: var(--en-line-height-tight); letter-spacing: var(--en-letter-spacing-tight); }
+    h1 { max-width: 56rem; margin-bottom: var(--en-space-6); font-size: var(--en-font-size-900); }
+    h2 { margin-bottom: var(--en-space-8); font-size: var(--en-font-size-800); }
+    h3 { font-size: var(--en-font-size-600); }
+    p { max-width: 48rem; }
+    code { font-size: .85em; }
+    .ds-shell { width: var(--en-layout-shell); margin-inline: auto; }
+    .ds-hero { padding-block: clamp(8rem, 18vw, 13rem) var(--en-space-20); background: var(--en-color-bg-strong); color: var(--en-color-text-inverse); }
+    .ds-kicker { margin-bottom: var(--en-space-5); color: var(--en-color-text-brand-inverse); font-size: var(--en-font-size-200); font-weight: var(--en-font-weight-medium); letter-spacing: var(--en-letter-spacing-label); text-transform: uppercase; }
+    .ds-intro { color: rgb(245 245 242 / 70%); font-size: var(--en-font-size-500); }
+    .ds-status { display: inline-block; margin-top: var(--en-space-6); padding: var(--en-space-2) var(--en-space-3); border: 1px solid var(--en-color-border-inverse); color: var(--en-color-text-inverse); font-size: var(--en-font-size-200); }
+    .ds-nav { position: sticky; z-index: 10; top: 0; background: var(--en-color-bg-page); border-bottom: 1px solid var(--en-color-border-default); }
+    .ds-nav-inner { display: flex; gap: var(--en-space-6); overflow-x: auto; padding-block: var(--en-space-4); }
+    .ds-nav a { flex: 0 0 auto; color: var(--en-color-text-secondary); font-size: var(--en-font-size-300); text-decoration: none; }
+    .ds-nav a:hover, .ds-nav a:focus-visible { color: var(--en-color-text-brand); }
+    .ds-section { padding-block: var(--en-space-section); border-bottom: 1px solid var(--en-color-border-default); }
+    .ds-section-heading { display: grid; grid-template-columns: 1fr .7fr; gap: var(--en-space-12); align-items: end; margin-bottom: var(--en-space-12); }
+    .ds-section-heading h2, .ds-section-heading p { margin-bottom: 0; }
+    .ds-section-heading p { color: var(--en-color-text-secondary); }
+    .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--en-space-3); }
+    .principle { min-height: 10rem; display: flex; align-items: flex-end; padding: var(--en-space-5); background: var(--en-color-bg-inverse); color: var(--en-color-text-inverse); }
+    .principle span { color: var(--en-color-text-brand-inverse); font-size: var(--en-font-size-200); letter-spacing: .1em; }
+    .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--en-space-3); }
+    .swatch { min-height: 15rem; display: flex; flex-direction: column; justify-content: space-between; padding: var(--en-space-4); border: 1px solid var(--en-color-border-default); }
+    .swatch strong { font-size: var(--en-font-size-300); }
+    .swatch code { font-size: var(--en-font-size-200); }
+    .swatch--graphite { background: var(--en-color-graphite-900); color: var(--en-color-text-inverse); }
+    .swatch--red { background: var(--en-color-red-500); color: var(--en-color-text-inverse); }
+    .swatch--accent { background: var(--en-color-red-400); color: var(--en-color-graphite-950); }
+    .swatch--white { background: var(--en-color-off-white); color: var(--en-color-text-primary); }
+    .type-specimen { display: grid; gap: var(--en-space-8); }
+    .type-display { max-width: 62rem; margin: 0; font-size: var(--en-font-size-800); font-weight: var(--en-font-weight-medium); line-height: var(--en-line-height-tight); letter-spacing: var(--en-letter-spacing-tight); }
+    .type-body { max-width: 45rem; margin: 0; color: var(--en-color-text-secondary); font-size: var(--en-font-size-500); }
+    .type-label { margin: 0; color: var(--en-color-text-brand); font-size: var(--en-font-size-200); font-weight: var(--en-font-weight-medium); letter-spacing: var(--en-letter-spacing-label); text-transform: uppercase; }
+    .spacing-scale { display: flex; flex-wrap: wrap; gap: var(--en-space-5); align-items: flex-end; }
+    .space-item { display: grid; gap: var(--en-space-2); color: var(--en-color-text-secondary); font-size: var(--en-font-size-200); }
+    .space-bar { width: 2rem; background: var(--en-color-red-500); }
+    .component-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--en-space-4); }
+    .component-card { min-height: 15rem; display: flex; flex-direction: column; justify-content: space-between; gap: var(--en-space-6); padding: var(--en-space-6); border: 1px solid var(--en-color-border-default); text-decoration: none; }
+    .component-card:hover { border-color: var(--en-color-text-primary); background: var(--en-color-bg-subtle); }
+    .component-card h3 { margin: 0; }
+    .component-card p { margin: 0; color: var(--en-color-text-secondary); }
+    .component-card span { color: var(--en-color-text-brand); font-size: var(--en-font-size-300); }
+    .ds-guidance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--en-space-4); }
+    .guidance-panel { padding: var(--en-space-6); background: var(--en-color-bg-subtle); }
+    .guidance-panel h3 { margin-top: 0; }
+    .guidance-panel li + li { margin-top: var(--en-space-2); }
+    .ds-footer { padding-block: var(--en-space-12); background: var(--en-color-bg-strong); color: var(--en-color-text-inverse); }
+    .ds-footer-inner { display: flex; justify-content: space-between; gap: var(--en-space-6); align-items: center; }
+    .ds-footer p { margin: 0; color: rgb(245 245 242 / 60%); font-size: var(--en-font-size-200); }
+    @media (max-width: 56.25rem) {
+      .principles, .palette { grid-template-columns: repeat(2, 1fr); }
+      .component-grid { grid-template-columns: repeat(2, 1fr); }
+      .ds-section-heading { grid-template-columns: 1fr; gap: var(--en-space-5); }
+    }
+    @media (max-width: 38.75rem) {
+      .principles, .palette, .component-grid, .ds-guidance { grid-template-columns: 1fr; }
+      .swatch { min-height: 10rem; }
+      .ds-footer-inner { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ds-hero">
+    <div class="ds-shell">
+      <p class="ds-kicker">Eastern Neon · Facade Engineering</p>
+      <h1>Design system</h1>
+      <p class="ds-intro">A lean visual and interaction foundation for presenting Eastern Neon as established, dependable, safe and technically capable.</p>
+      <span class="ds-status">Proof of concept · v0.1</span>
+    </div>
+  </header>
+
+  <nav class="ds-nav" aria-label="Design system sections">
+    <div class="ds-shell ds-nav-inner"><a href="#principles">Principles</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#spacing">Spacing</a><a href="#components">Components</a><a href="#guidance">Guidance</a></div>
+  </nav>
+
+  <main>
+    <section class="ds-section" id="principles">
+      <div class="ds-shell">
+        <div class="ds-section-heading"><h2>Brand principles</h2><p>Every customer-facing decision should reinforce confidence in Eastern Neon's engineering and delivery capability.</p></div>
+        <div class="principles"><div class="principle"><span>01 · Established</span></div><div class="principle"><span>02 · Dependable</span></div><div class="principle"><span>03 · Safe</span></div><div class="principle"><span>04 · Technically capable</span></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="colour">
+      <div class="ds-shell">
+        <div class="ds-section-heading"><h2>Core colour</h2><p>Graphite carries the identity. Signal red is used selectively for actions and emphasis; off-white preserves clarity.</p></div>
+        <div class="palette">
+          <div class="swatch swatch--graphite"><strong>Graphite</strong><code>#20252A</code></div>
+          <div class="swatch swatch--red"><strong>Signal red</strong><code>#E14934</code></div>
+          <div class="swatch swatch--accent"><strong>Bright accent</strong><code>#FF6A4D</code></div>
+          <div class="swatch swatch--white"><strong>Off-white</strong><code>#F5F5F2</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="type">
+      <div class="ds-shell">
+        <div class="ds-section-heading"><h2>Typography</h2><p>Space Grotesk creates a wide, architectural voice. Noto Sans TC is a temporary rendering font for the readable 東 mark.</p></div>
+        <div class="type-specimen"><p class="type-label">Facade engineering · Singapore</p><p class="type-display">Engineered right.<br>Delivered reliably.</p><p class="type-body">From consultation and design to permits, fabrication, installation and maintenance—all managed by one experienced team.</p></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="spacing">
+      <div class="ds-shell">
+        <div class="ds-section-heading"><h2>Spacing</h2><p>A 4px base scale creates consistent rhythm from compact controls to architectural page sections.</p></div>
+        <div class="spacing-scale">
+          <div class="space-item"><span class="space-bar" style="height:4px"></span><code>1 · 4px</code></div>
+          <div class="space-item"><span class="space-bar" style="height:8px"></span><code>2 · 8px</code></div>
+          <div class="space-item"><span class="space-bar" style="height:16px"></span><code>4 · 16px</code></div>
+          <div class="space-item"><span class="space-bar" style="height:24px"></span><code>6 · 24px</code></div>
+          <div class="space-item"><span class="space-bar" style="height:32px"></span><code>8 · 32px</code></div>
+          <div class="space-item"><span class="space-bar" style="height:48px"></span><code>12 · 48px</code></div>
+          <div class="space-item"><span class="space-bar" style="height:64px"></span><code>16 · 64px</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="components">
+      <div class="ds-shell">
+        <div class="ds-section-heading"><h2>Components</h2><p>The initial SME-sized core library covers the homepage and common enquiry journeys without unnecessary complexity.</p></div>
+        <div class="component-grid">
+          <a class="component-card" href="buttons.html"><div><span>01</span><h3>Buttons and links</h3></div><p>Action hierarchy, sizes, states and accessibility.</p></a>
+          <a class="component-card" href="navigation.html"><div><span>02</span><h3>Navigation</h3></div><p>Brand lockup, desktop header and mobile disclosure.</p></a>
+          <a class="component-card" href="projects.html"><div><span>03</span><h3>Project cards</h3></div><p>Evidence-led cards, concept labelling and filters.</p></a>
+          <a class="component-card" href="services.html"><div><span>04</span><h3>Service lifecycle</h3></div><p>One-stop delivery and direct maintenance entry.</p></a>
+          <a class="component-card" href="trust.html"><div><span>05</span><h3>Trust badges</h3></div><p>Credentials, official assets and verification.</p></a>
+          <a class="component-card" href="forms.html"><div><span>06</span><h3>Forms</h3></div><p>Fields, local validation and accessible errors.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="guidance">
+      <div class="ds-shell">
+        <div class="ds-section-heading"><h2>System guidance</h2><p>The proof of concept is intentionally explicit about what is established and what still requires official inputs.</p></div>
+        <div class="ds-guidance">
+          <div class="guidance-panel"><h3>Ready for POC use</h3><ul><li>Core colour, typography and spacing</li><li>Responsive homepage components</li><li>Concept imagery with clear labelling</li><li>Local form validation</li></ul></div>
+          <div class="guidance-panel"><h3>Required before publication</h3><ul><li>Final logo artwork</li><li>Official accreditation files and status</li><li>Actual project photography and metadata</li><li>Privacy process and secure form endpoint</li><li>Final content and accessibility review</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer"><div class="ds-shell ds-footer-inner"><a class="en-brand" href="../index.html" aria-label="View Eastern Neon homepage"><span class="en-brand__mark" lang="zh-Hant" aria-hidden="true">東</span><span class="en-brand__copy"><strong>EASTERN NEON</strong><span>FACADE ENGINEERING</span></span></a><p>Design system · Proof of concept v0.1</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header and navigation — Eastern Neon Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--en-color-bg-page); color: var(--en-color-text-primary); font-family: var(--en-font-family-body); line-height: var(--en-line-height-body); }
+    body.menu-open { overflow: hidden; }
+    .page { width: var(--en-layout-shell); margin-inline: auto; padding-block: var(--en-space-16); }
+    h1 { font-size: var(--en-font-size-800); font-weight: var(--en-font-weight-medium); letter-spacing: var(--en-letter-spacing-tight); }
+    p { max-width: 45rem; color: var(--en-color-text-secondary); }
+  </style>
+  <script src="../script.js?v=2" defer></script>
+</head>
+<body>
+  <header class="en-header en-header--solid" data-header>
+    <a class="en-brand" href="#" aria-label="Eastern Neon home">
+      <span class="en-brand__mark" lang="zh-Hant" aria-hidden="true">東</span>
+      <span class="en-brand__copy"><strong>EASTERN NEON</strong><span>FACADE ENGINEERING</span></span>
+    </a>
+    <button class="en-menu-toggle" type="button" aria-expanded="false" aria-controls="reference-nav" data-menu-toggle>
+      <span class="en-menu-toggle__label">Menu</span><span class="en-menu-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="en-nav" id="reference-nav" aria-label="Primary navigation" data-nav>
+      <a href="#" aria-current="page">Projects</a><a href="#">Services</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+    <a class="en-header__call" href="tel:+6568416411" aria-label="Call Eastern Neon at 6841 6411"><span>Call</span> 6841 6411</a>
+  </header>
+  <main class="page">
+    <p>Eastern Neon Design System · Component 02</p>
+    <h1>Header and navigation</h1>
+    <p>The header prioritises project discovery while keeping the telephone action visible on desktop. Below the medium breakpoint it becomes a full-screen navigation menu with a native disclosure button.</p>
+  </main>
+</body>
+</html>
